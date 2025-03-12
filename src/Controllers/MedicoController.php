@@ -3,7 +3,9 @@
 namespace Controllers;
 
 use Services\MedicoService;
+use Services\EspService;
 use Repositories\MedicoRepository;
+use Repositories\EspRepository;
 use Lib\Pages;
 use Lib\Database;
 use Models\Medico;
@@ -12,13 +14,19 @@ use Exception;
 
 class MedicoController {
     private $medicoService;
+    private $EspService;
     private $pages;
 
     public function __construct() {
         $db = new Database();
         $pdo = $db->getConnection();
+        
         $medicoRepository = new MedicoRepository($pdo);
         $this->medicoService = new MedicoService($medicoRepository);
+        
+        $EspRepository = new EspRepository($pdo);
+        $this->EspService = new EspService($EspRepository);
+        
         $this->pages = new Pages();
     }
 
@@ -32,22 +40,24 @@ class MedicoController {
             try {
                 $nombre = $_POST['nombre'] ?? '';
                 $apellidos = $_POST['apellidos'] ?? '';
-                $especialidad = $_POST['especialidad'] ?? '';
+                $especialidadId = $_POST['especialidad_id'] ?? '';
 
-                if (empty($nombre) || empty($apellidos) || empty($especialidad)) {
+                if (empty($nombre) || empty($apellidos) || empty($especialidadId)) {
                     throw new Exception("Todos los campos son obligatorios");
                 }
 
-                $medico = new Medico(null, $nombre, $apellidos, $especialidad);
+                $medico = new Medico(null, $nombre, $apellidos, $especialidadId);
                 $this->medicoService->addMedico($medico);
 
-                header('Location: /verP');
+                header('Location: /');
                 exit();
             } catch (Exception $e) {
-                $this->pages->render('Medico/crearMedico', ['error' => $e->getMessage()]);
+                $especialidades = $this->EspService->getAll();
+                $this->pages->render('Medico/crearMedico', ['error' => $e->getMessage(), 'especialidades' => $especialidades]);
             }
         } else {
-            $this->pages->render('Medico/crearMedico');
+            $especialidades = $this->EspService->getAll();
+            $this->pages->render('Medico/crearMedico', ['especialidades' => $especialidades]);
         }
     }
 }

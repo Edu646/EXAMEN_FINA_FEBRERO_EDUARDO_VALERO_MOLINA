@@ -19,4 +19,12 @@ class MedicoService {
     public function addMedico(Medico $medico): bool {
         return $this->medicoRepository->add($medico);
     }
+
+    public function getMedicoById($id) {
+        if (!is_numeric($id) || $id <= 0) {
+            return null;
+        }
+        
+        return $this->medicoRepository->getById($id);
+    }
 }

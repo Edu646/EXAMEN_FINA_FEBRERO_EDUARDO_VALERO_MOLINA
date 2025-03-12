@@ -2,6 +2,21 @@ CREATE DATABASE clinica;
 SET NAMES UTF8;
 CREATE DATABASE IF NOT EXISTS clinica;
 USE clinica;
+
+DROP TABLE IF EXISTS citas;
+CREATE TABLE IF NOT EXISTS citas( 
+    id               INT AUTO_INCREMENT NOT NULL,
+    paciente_id      INT NOT NULL,
+    medico_id        INT NOT NULL,
+    especialidad_id  INT NOT NULL,
+    fecha           DATE NOT NULL,
+    hora            TIME NOT NULL,
+    servicios_adicionales TEXT NULL,
+    CONSTRAINT pk_citas PRIMARY KEY(id),
+    CONSTRAINT fk_cita_paciente FOREIGN KEY(paciente_id) REFERENCES pacientes(id),
+    CONSTRAINT fk_cita_medico FOREIGN KEY(medico_id) REFERENCES medicos(id),
+    CONSTRAINT fk_cita_especialidad FOREIGN KEY(especialidad_id) REFERENCES especialidades(id)
+) ENGINE=InnoDb DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 INSERT INTO medicos (nombre, apellidos, telefono, especialidad_id) 
 VALUES 
 ('Luis', 'Ramirez', '5869141', 1), -- Cardiología (ID=1)
@@ -68,14 +83,3 @@ CONSTRAINT pk_medicos PRIMARY KEY(id)
 
 
 
-DROP TABLE IF EXISTS citas;
-CREATE TABLE IF NOT EXISTS citas( 
-id              int auto_increment not null,
-paciente_id     int not null,
-medico_id       int not null,
-fecha           date not null,
-hora            time not null,
-CONSTRAINT pk_citas PRIMARY KEY(id),
-CONSTRAINT fk_cita_paciente FOREIGN KEY(paciente_id) REFERENCES pacientes(id),
-CONSTRAINT fk_cita_medico FOREIGN KEY(medico_id) REFERENCES medicos(id)
-)ENGINE=InnoDb DEFAULT CHARSET=utf8 COLLATE=utf8_bin;

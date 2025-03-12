@@ -1,6 +1,7 @@
 <?php
 namespace Routes;
 
+use Controllers\CitaController;
 use Controllers\EspController;
 use Controllers\PacienteController;
 use Controllers\MedicoController;
@@ -106,6 +107,18 @@ class Routes {
         Router::add('POST', 'crearm', function () {
             // Aquí puedes agregar otro controlador, como el de Medico
             (new MedicoController())->crearMedico();
+        });
+        
+
+        Router::add('GET', '/crearc', function () {
+            // Aquí puedes agregar otro controlador, como el de Medico
+            (new CitaController())->pedirCita();
+        });
+
+
+        Router::add('POST', 'crearc', function () {
+            // Aquí puedes agregar otro controlador, como el de Medico
+            (new CitaController())->pedirCita();
         });
 
         // Despachar la solicitud

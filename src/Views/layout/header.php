@@ -98,6 +98,7 @@ require_once(__DIR__ . '/../../../config/config.php');
                 <li><a href="<?= BASE_URL ?>esp">Lista Especialidades</a></li>
                 <li><a href="<?= BASE_URL ?>verP">Lista de Médicos</a></li>
                 <li><a href="<?= BASE_URL ?>citas">Mis Citas</a></li>
+                <li><a href="<?= BASE_URL ?>crearc">CREAR CITA</a></li>
 
                 <?php if (isset($_SESSION['ROL']) && $_SESSION['ROL'] === 'paciente'): ?>
                     <li><a href="<?= BASE_URL ?>historial">Historial Médico</a></li>
